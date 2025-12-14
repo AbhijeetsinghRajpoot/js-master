@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure & Chai</title>
+</head>
+<body style="background-color: #313131;" >
+    <h1>Closure</h1>
+    <div>
+        <p>
+            Change the color from normal functions...
+        </p>
+        <button id="Orange" >
+            Orange
+        </button>
+        <button id="Green" >
+            Green
+        </button>
+        
+    </div>
+    <div>
+        <p>
+            Change the color from function with clouser and lexical scoping
+        </p>
+        <button id="red" >
+            Red
+        </button>
+        <button id="yellow" >
+            yellow
+        </button>
+        
+    </div>
+</body>
+<script>
+    // function inti(){
+    //     let name = "Abhijeet";
+    //     function displayName(){
+    //         //displayName() is the inner function, that forms the Closure
+    //         console.log(name) //use variable declared in the parent function  
+    //     }
+    //     displayName();
+    // }
+    // init();
+
+
+    function outerFun(){
+        let userName = "Vishal";
+        // console.log(secret,"Not Granted for parents")
+
+        function innerFun(){
+            let secret = "MyPass123"
+            console.log(userName,"Access Will be granted !");
+
+        }
+
+        function innerFun2(){   
+            // console.log(secret,"Not Granted for siblings")
+        }
+        innerFun();
+        innerFun2();
+
+    }
+    outerFun()
+    console.log(userName,"Can't Access !")
+
+</script>
+<script>
+    //understanding clouser with lexical scoping...
+    document.getElementById("Orange").onclick = function  backgroundChanger(color){
+        document.body.style.background = "orange"
+    }
+    document.getElementById("Green").onclick = function  backgroundChanger(color){
+        document.body.style.background = "Green"
+    }
+
+    document.getElementById("red").onclick = bgChanger("red");
+    document.getElementById("yellow").onclick = bgChanger("yellow");
+
+    // document.getElementById("red").onclick = bgChanger("red") -> Direct Excecusion of the function without click / function referace 
+
+
+    // If we have to add many buttons then this porcess it not fine and to make our code DRY (Don't Repeat Yourself) we can make the 
+    // Making a OnClikHandler function to atleast reduce the function call code 
+
+    function bgChanger(color){
+        function returnTheFun(){
+            document.body.style.background = `${color}`
+        }
+        return returnTheFun; 
+        // Here the functions returns the function reference and its not excecuted directly also lexical scoping is used 
+        
+    }
+
+</script>
+</html>
